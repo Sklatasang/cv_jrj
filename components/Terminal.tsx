@@ -30,7 +30,7 @@ const filesystem: Record<string, Directory> = {
         "# jordi-roura",
         "",
         "4t de GEINF · UdG",
-        "Developer & IT Consultant · Deister Software",
+        "Desenvolupador de programari · Deister Software",
         "",
         "Aquest portfolio està pensat com una prova del que faig i de com penso,",
         "no com una llista infinita de tecnologies.",
@@ -46,7 +46,7 @@ const filesystem: Record<string, Directory> = {
     files: {
       "deister.md": [
         "# Deister Software",
-        "Developer & IT Consultant · febrer 2025 — actualitat",
+        "Desenvolupador de programari · febrer 2025 — actualitat",
         "",
         "ERP, lògica de negoci, dades, integracions, automatització,",
         "reporting i debugging en entorns reals.",
@@ -77,7 +77,7 @@ const filesystem: Record<string, Directory> = {
         "# Debugging de dades i ERP",
         "",
         "SQL · Informix · joins · costos · signes · data mapping · traces",
-        "Seguir una dada fins trobar el punt exacte on deixa de quadrar.",
+        "Seguir una dada fins a trobar el punt exacte on deixa de quadrar.",
       ],
       "automation.md": [
         "# Automatització",
@@ -102,7 +102,6 @@ const filesystem: Record<string, Directory> = {
         "React",
         "TypeScript",
         "Tailwind CSS",
-        "Motion",
         "GitHub Actions",
       ],
     },
@@ -283,7 +282,7 @@ export default function Terminal() {
       const filename = command.slice(4).trim();
       const file = filesystem[cwd]?.files?.[filename];
 
-      if (file) {
+      if (Array.isArray(file)) {
         pushEntry(command, file, commandPath);
       } else {
         pushEntry(

@@ -1,8 +1,10 @@
 "use client";
 
-import { motion } from "motion/react";
 import { useMemo, useState } from "react";
 import Terminal from "@/components/Terminal";
+
+const contactEmail = "jroura2004@gmail.com";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const skills = [
   "JavaScript",
@@ -40,11 +42,11 @@ const cases = [
   },
   {
     kicker: "ERP · DADES",
-    title: "Seguir una dada fins trobar on es trenca",
+    title: "Seguir una dada fins a trobar on es trenca",
     problem:
       "Quan el resultat final no quadra, l'error pot estar en un join, una referència, un signe, una línia o una regla aplicada diversos passos abans.",
     contribution:
-      "Debugging de costos i repartiments, joins entre capçaleres/línies/dossiers, data mapping i revisió de traces fins localitzar l'origen real del problema.",
+      "Debugging de costos i repartiments, joins entre capçaleres/línies/dossiers, data mapping i revisió de traces fins a localitzar l'origen real del problema.",
     tags: ["SQL", "Informix", "Debugging", "Data mapping"],
   },
   {
@@ -61,7 +63,7 @@ const cases = [
 const experience = [
   {
     period: "FEB. 2025 — ARA",
-    role: "Developer & IT Consultant",
+    role: "Desenvolupador de programari",
     company: "Deister Software",
     detail:
       "Vaig entrar mentre estudiava i, des de llavors, he anat tocant software empresarial des de bastants angles: lògica de negoci, ERP, dades, integracions, automatització, reporting i debugging. M'he acostumat sobretot a entrar en problemes que no conec d'entrada i anar-los desfent fins que tenen sentit.",
@@ -98,13 +100,16 @@ function SectionTitle({
 }
 
 export default function Home() {
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("");
   const year = useMemo(() => new Date().getFullYear(), []);
 
   const copyEmail = async () => {
-    await navigator.clipboard.writeText("jroura2004@gmail.com");
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1400);
+    try {
+      await navigator.clipboard.writeText(contactEmail);
+      setCopyStatus("Correu copiat.");
+    } catch {
+      setCopyStatus("No s’ha pogut copiar el correu. Pots fer servir l’enllaç.");
+    }
   };
 
   return (
@@ -130,12 +135,7 @@ export default function Home() {
       </header>
 
       <section id="top" className="hero container">
-        <motion.div
-          className="hero-copy"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: "easeOut" }}
-        >
+        <div className="hero-copy">
           <div className="status-group">
             <span className="status-label">
               <span className="availability-dot" />
@@ -144,21 +144,16 @@ export default function Home() {
             <span className="status-text">Deister Software + 4t GEINF</span>
           </div>
 
-          <p className="eyebrow">JORDI ROURA · SOFTWARE ENGINEER</p>
+          <p className="eyebrow">JORDI ROURA JIMÉNEZ</p>
 
           <h1>
-            Faig software.
-            <br />
-            I m&apos;agrada entendre
-            <br />
-            <span>què passa sota el capó.</span>
+            Desenvolupador de programari <span>ERP</span>
           </h1>
 
           <p className="hero-lead">
-            Soc en Jordi. Estudio 4t d&apos;Enginyeria Informàtica a la UdG i
-            treballo a Deister Software des de 2025. El que més m&apos;agrada és
-            agafar un problema que al principi no quadra i anar estirant del fil
-            fins que entenc d&apos;on surt.
+            Treballo a Deister Software des del febrer de 2025. Desenvolupo i
+            mantinc funcionalitats d&apos;Axional ERP amb JavaScript, XSQL-Script
+            i SQL. Compagino la feina amb 4t d&apos;Enginyeria Informàtica a la UdG.
           </p>
 
           <div className="hero-actions">
@@ -197,14 +192,9 @@ export default function Home() {
               <strong>CAT · ES · EN B2</strong>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="portrait-wrap"
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65, delay: 0.08 }}
-        >
+        <div className="portrait-wrap">
           <div className="portrait-card">
             <div className="window-bar">
               <div className="window-dots" aria-hidden="true">
@@ -212,11 +202,17 @@ export default function Home() {
                 <span />
                 <span />
               </div>
-              <span className="window-title">profile.tsx</span>
-              <span className="window-chip">live</span>
+              <span className="window-title">Jordi Roura</span>
             </div>
 
-            <img src="foto.png" alt="Jordi Roura" className="portrait" />
+            <img
+              src={`${basePath}/foto.png`}
+              alt="Retrat de Jordi Roura"
+              className="portrait"
+              width={191}
+              height={191}
+              fetchPriority="high"
+            />
 
             <div className="portrait-caption">
               <div>
@@ -229,26 +225,19 @@ export default function Home() {
               </div>
             </div>
           </div>
-
-          <div className="code-float code-a">trace → sql → fix</div>
-          <div className="code-float code-b">learning by debugging</div>
-        </motion.div>
+        </div>
       </section>
 
       <section className="marquee" aria-label="Tecnologies">
         <div className="marquee-track">
-          {[...skills, ...skills].map((skill, index) => (
-            <span key={`${skill}-${index}`}>{skill}</span>
+          {skills.map((skill) => (
+            <span key={skill}>{skill}</span>
           ))}
         </div>
       </section>
 
       <section id="experience" className="section container">
-        <SectionTitle
-          eyebrow="01 · EXPERIÈNCIA"
-          title="La carrera m'ha donat la base. La feina m'ha obligat a fer-la servir."
-          note="Sense barres de skills al 93%. Prefereixo explicar què he fet."
-        />
+        <SectionTitle eyebrow="01 · EXPERIÈNCIA" title="Feina i formació" />
 
         <div className="timeline">
           {experience.map((item) => (
@@ -281,14 +270,7 @@ export default function Home() {
 
         <div className="case-grid">
           {cases.map((item, index) => (
-            <motion.article
-              className="case-card"
-              key={item.title}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: index * 0.06 }}
-            >
+            <article className="case-card" key={item.title}>
               <div className="case-topline">
                 <span className="case-number">0{index + 1}</span>
                 <span className="case-arrow" aria-hidden="true">↗</span>
@@ -308,7 +290,7 @@ export default function Home() {
               <div className="tags">
                 {item.tags.map((tag) => <span key={tag}>{tag}</span>)}
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
 
@@ -350,7 +332,7 @@ export default function Home() {
               ["A la feina", "JavaScript · XSQL-Script · SQL · Informix · XML · FOP"],
               ["Entorn", "ERP · business rules · integrations · reporting"],
               ["Dia a dia", "Git · debugging · traces · data mapping · automation"],
-              ["Aquesta web", "Next.js · React · TypeScript · Tailwind · Motion"],
+              ["Aquesta web", "Next.js · React · TypeScript · Tailwind"],
             ].map(([title, text], index) => (
               <article key={title}>
                 <span className="stack-number">0{index + 1}</span>
@@ -412,23 +394,23 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="contact-actions">
-            <button onClick={copyEmail} className="button primary">
-              {copied ? "Email copiat ✓" : "Copiar email"}
-            </button>
-            <a
-              className="button secondary dark"
-              href="mailto:jroura2004@gmail.com"
-            >
-              jroura2004@gmail.com
-            </a>
+          <div>
+            <div className="contact-actions">
+              <button type="button" onClick={copyEmail} className="button primary">
+                Copia el correu
+              </button>
+              <a className="button secondary dark" href={`mailto:${contactEmail}`}>
+                {contactEmail}
+              </a>
+            </div>
+            <p className="copy-status" role="status">{copyStatus}</p>
           </div>
         </div>
       </section>
 
       <footer className="footer container">
         <span>© {year} Jordi Roura</span>
-        <span>Fet amb Next.js · React · TypeScript · Tailwind · Motion</span>
+        <span>Fet amb Next.js · React · TypeScript · Tailwind</span>
       </footer>
     </main>
   );

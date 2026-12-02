@@ -1,5 +1,5 @@
 const isGitHubPages = process.env.GITHUB_ACTIONS === "true";
-const repositoryName = "cv_jrj";
+const basePath = isGitHubPages ? "/cv_jrj" : "";
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
@@ -8,7 +8,8 @@ const nextConfig = {
   images: {
     unoptimized: true
   },
-  basePath: isGitHubPages ? `/${repositoryName}` : ""
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
 export default nextConfig;

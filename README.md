@@ -8,7 +8,6 @@ Portfolio professional de Jordi Roura, desenvolupat amb una stack moderna i expo
 - React 19
 - TypeScript
 - Tailwind CSS 4
-- Motion
 - GitHub Actions / GitHub Pages
 
 ## Desenvolupament local
