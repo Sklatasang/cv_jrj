@@ -195,16 +195,7 @@ export default function Home() {
         </div>
 
         <div className="portrait-wrap">
-          <div className="portrait-card">
-            <div className="window-bar">
-              <div className="window-dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
-              <span className="window-title">Jordi Roura</span>
-            </div>
-
+          <div className="portrait-mat">
             <img
               src={`${basePath}/foto.png`}
               alt="Retrat de Jordi Roura"
@@ -213,17 +204,6 @@ export default function Home() {
               height={191}
               fetchPriority="high"
             />
-
-            <div className="portrait-caption">
-              <div>
-                <span>actualment</span>
-                <strong>Developer · Deister</strong>
-              </div>
-              <div>
-                <span>estudiant</span>
-                <strong>4t GEINF · UdG</strong>
-              </div>
-            </div>
           </div>
         </div>
       </section>
